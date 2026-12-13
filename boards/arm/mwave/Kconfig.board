@@ -10,3 +10,8 @@ config BOARD_MWAVE_33
 config BOARD_MWAVENUMPAD
     bool "mwavenumpad"
     depends on SOC_NRF52833_QIAA
+
+config BOARD_MWAVE_MAX
+    bool "mwave_max"
+    depends on SOC_NRF52840_QIAA
+    

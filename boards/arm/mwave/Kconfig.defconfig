@@ -4,6 +4,7 @@
 config BOARD
     default "mwave_33" if BOARD_MWAVE_33
     default "mwavenumpad" if BOARD_MWAVENUMPAD
+    default "mwave_max" if BOARD_MWAVE_MAX
     
 config ZMK_KEYBOARD_NAME
     default "mWave"

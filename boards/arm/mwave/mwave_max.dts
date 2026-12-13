@@ -1,0 +1,229 @@
+/*
+ * Copyright (c) 2024 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+ /dts-v1/;
+
+ #include "ngp.dtsi"
+ #include "mwave_max_transform.dtsi"
+ #include <physical_layouts.dtsi>
+
+ / {
+    model = "mwave";
+    compatible = "kinesis,mwave";
+
+    chosen {
+        zmk,physical-layout = &layout_0;
+        zmk,indicators = &led_strip_1;
+        zmk,caps-led = &ind_leds;
+    };
+
+    kscan1: kscan_1 {
+        compatible = "zmk,kscan-gpio-matrix";
+        wakeup-source;
+
+        diode-direction = "col2row";
+
+        col-gpios
+            = <&shifter 1 GPIO_ACTIVE_HIGH>
+            , <&shifter 2 GPIO_ACTIVE_HIGH>
+            , <&shifter 3 GPIO_ACTIVE_HIGH>
+            , <&shifter 4 GPIO_ACTIVE_HIGH>
+            , <&shifter 5 GPIO_ACTIVE_HIGH>
+            , <&shifter 6 GPIO_ACTIVE_HIGH>
+            , <&shifter 7 GPIO_ACTIVE_HIGH>
+            , <&shifter 16 GPIO_ACTIVE_HIGH>
+            , <&shifter 17 GPIO_ACTIVE_HIGH>
+            , <&shifter 18 GPIO_ACTIVE_HIGH>
+            , <&shifter 19 GPIO_ACTIVE_HIGH>
+            , <&shifter 20 GPIO_ACTIVE_HIGH>
+            , <&shifter 21 GPIO_ACTIVE_HIGH>
+            , <&shifter 22 GPIO_ACTIVE_HIGH>
+            , <&shifter 23 GPIO_ACTIVE_HIGH>
+            , <&shifter 24 GPIO_ACTIVE_HIGH>
+            , <&shifter 25 GPIO_ACTIVE_HIGH>
+            , <&shifter 26 GPIO_ACTIVE_HIGH>
+            , <&shifter 27 GPIO_ACTIVE_HIGH>
+            , <&shifter 28 GPIO_ACTIVE_HIGH>
+            , <&shifter 29 GPIO_ACTIVE_HIGH>
+            , <&shifter 30 GPIO_ACTIVE_HIGH>
+            , <&shifter 31 GPIO_ACTIVE_HIGH>
+            ;
+
+        row-gpios
+            = <&gpio1 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 25 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+    };
+ 
+    led_0: led_0 {
+        compatible = "gpio-leds";
+        red_led: led_0r {
+            gpios = <&shifter 13 GPIO_ACTIVE_LOW>;
+        };
+        green_led: led_0g {
+            gpios = <&shifter 14 GPIO_ACTIVE_LOW>;
+        };
+        blue_led: led_0b {
+            gpios = <&shifter 15 GPIO_ACTIVE_LOW>;
+        };
+    };
+ 
+    led_1: led_1 {
+        compatible = "gpio-leds";
+        red_led1: led_1r {
+            gpios = <&shifter 10 GPIO_ACTIVE_LOW>;
+        }
+        green_led1: led_1g {
+            gpios = <&shifter 11 GPIO_ACTIVE_LOW>;
+        };
+        blue_led1: led_1b {
+            gpios = <&shifter 12 GPIO_ACTIVE_LOW>;
+        };
+    };
+
+    ind_leds: ind_leds {
+        compatible = "gpio-leds";
+        capsled: caps_led {
+            gpios = <&shifter 0 GPIO_ACTIVE_LOW>;
+        };
+    };
+
+    led_strip_1: gpio_led_strip {
+        compatible = "zmk,gpio-led-strip";
+        chain-length = <2>;
+        led-0 {
+            led = <&led_0>;
+        };
+        led-1 {
+            led = <&led_1>;
+        };
+    };
+
+
+    physical_layout0: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "ANSI";
+
+        kscan = <&kscan0>;
+        transform = <&ansi_transform>;
+
+        keys  //                     w   h    x    y     rot    rx    ry
+            = <&key_physical_attrs 100 100   11    7     300    61    57>
+            , <&key_physical_attrs 100 100  132   13     600   182    63>
+            , <&key_physical_attrs 100 100  235   23     800   285    73>
+            , <&key_physical_attrs 100 100  339   36    1000   389    86>
+            , <&key_physical_attrs 100 100  440   54    1100   490   103>
+            , <&key_physical_attrs 100 100  540   73    1200   590   123>
+            , <&key_physical_attrs 100 100  637   94    1200   687   144>
+            , <&key_physical_attrs 100 100  833   94 (-1200)   883   144>
+            , <&key_physical_attrs 100 100  930   73 (-1200)   980   123>
+            , <&key_physical_attrs 100 100 1030   54 (-1100)  1080   104>
+            , <&key_physical_attrs 100 100 1132   36  (-900)  1182    86>
+            , <&key_physical_attrs 100 100 1235   24  (-800)  1285    74>
+            , <&key_physical_attrs 100 100 1338   13  (-600)  1388    63>
+            , <&key_physical_attrs 100 100 1442    7  (-400)  1492    57>
+            , <&key_physical_attrs 100 100 1544    5  (-300)  1594    55>
+            , <&key_physical_attrs 100 100 1645    4  (-100)  1695    54>
+            , <&key_physical_attrs 100 100    0  116     200    50   166>
+            , <&key_physical_attrs 100 100  116  122     500   166   172>
+            , <&key_physical_attrs 100 100  218  132     700   268   182>
+            , <&key_physical_attrs 100 100  321  145     900   371   195>
+            , <&key_physical_attrs 100 100  422  162    1100   472   212>
+            , <&key_physical_attrs 100 100  521  181    1200   571   231>
+            , <&key_physical_attrs 100 100  620  202    1200   670   252>
+            , <&key_physical_attrs 100 100  872  197 (-1200)   922   247>
+            , <&key_physical_attrs 100 100  995  172 (-1200)  1045   222>
+            , <&key_physical_attrs 100 100 1096  154 (-1100)  1146   204>
+            , <&key_physical_attrs 100 100 1198  139  (-900)  1248   189>
+            , <&key_physical_attrs 100 100 1300  127  (-700)  1350   177>
+            , <&key_physical_attrs 100 100 1402  119  (-500)  1452   169>
+            , <&key_physical_attrs 100 100 1574  115  (-100)  1624   165>
+            , <&key_physical_attrs 100 100 1766  113       0     0     0>
+            , <&key_physical_attrs 100 100 1866  113       0     0     0>
+            , <&key_physical_attrs 100 100 1966  113       0     0     0>
+            , <&key_physical_attrs 100 100 2088  113       0     0     0>
+            , <&key_physical_attrs 100 100 2188  113       0     0     0>
+            , <&key_physical_attrs 100 100 2288  113       0     0     0>
+            , <&key_physical_attrs 100 100 2389  113       0     0     0>
+            , <&key_physical_attrs 100 100   12  217     300    62   267>
+            , <&key_physical_attrs 100 100  147  225     600   197   275>
+            , <&key_physical_attrs 100 100  249  236     800   299   286>
+            , <&key_physical_attrs 100 100  352  251    1000   402   301>
+            , <&key_physical_attrs 100 100  452  269    1100   502   319>
+            , <&key_physical_attrs 100 100  579  295    1200   629   345>
+            , <&key_physical_attrs 100 100  873  300 (-1200)   923   350>
+            , <&key_physical_attrs 100 100  980  277 (-1100)  1030   327>
+            , <&key_physical_attrs 100 100 1081  258 (-1000)  1131   308>
+            , <&key_physical_attrs 100 100 1182  241  (-900)  1232   291>
+            , <&key_physical_attrs 100 100 1284  229  (-700)  1334   279>
+            , <&key_physical_attrs 100 100 1387  220  (-500)  1437   270>
+            , <&key_physical_attrs 100 100 1489  216  (-200)  1539   266>
+            , <&key_physical_attrs 100 100 1617  214       0     0     0>
+            , <&key_physical_attrs 100 100 1766  213       0     0     0>
+            , <&key_physical_attrs 100 100 1866  213       0     0     0>
+            , <&key_physical_attrs 100 100 1966  213       0     0     0>
+            , <&key_physical_attrs 100 100 2088  214       0     0     0>
+            , <&key_physical_attrs 100 100 2188  214       0     0     0>
+            , <&key_physical_attrs 100 100 2288  214       0     0     0>
+            , <&key_physical_attrs 100 100 2389  264       0     0     0>
+            , <&key_physical_attrs 100 100   11  317     300    61   367>
+            , <&key_physical_attrs 100 100  153  326     600   203   376>
+            , <&key_physical_attrs 100 100  255  338     900   305   388>
+            , <&key_physical_attrs 100 100  358  354    1000   408   404>
+            , <&key_physical_attrs 100 100  457  373    1200   507   423>
+            , <&key_physical_attrs 100 100  573  396    1200   623   446>
+            , <&key_physical_attrs 100 100  902  396 (-1200)   952   446>
+            , <&key_physical_attrs 100 100 1027  370 (-1200)  1077   420>
+            , <&key_physical_attrs 100 100 1128  352 (-1000)  1178   402>
+            , <&key_physical_attrs 100 100 1230  336  (-900)  1280   386>
+            , <&key_physical_attrs 100 100 1333  325  (-600)  1383   375>
+            , <&key_physical_attrs 100 100 1435  318  (-400)  1485   368>
+            , <&key_physical_attrs 100 100 1589  314  (-100)  1639   364>
+            , <&key_physical_attrs 100 100 2114    0       0     0     0>
+            , <&key_physical_attrs 100 100 2264    0       0     0     0>
+            , <&key_physical_attrs 100 100 2414    0       0     0     0>
+            , <&key_physical_attrs 100 100 2088  314       0     0     0>
+            , <&key_physical_attrs 100 100 2188  314       0     0     0>
+            , <&key_physical_attrs 100 100 2288  314       0     0     0>
+            , <&key_physical_attrs 100 100  175  429     600   225   479>
+            , <&key_physical_attrs 100 100  277  442     800   327   492>
+            , <&key_physical_attrs 100 100  378  459    1000   428   509>
+            , <&key_physical_attrs 100 100  477  479    1000   528   529>
+            , <&key_physical_attrs 100 100  575  499    1200   625   549>
+            , <&key_physical_attrs 100 100  942  490 (-1200)   992   540>
+            , <&key_physical_attrs 100 100 1094  460 (-1000)  1144   510>
+            , <&key_physical_attrs 100 100 1195  442  (-900)  1245   492>
+            , <&key_physical_attrs 100 100 1297  429  (-600)  1347   479>
+            , <&key_physical_attrs 100 100 1399  420  (-400)  1449   470>
+            , <&key_physical_attrs 100 100 1571  415       0     0     0>
+            , <&key_physical_attrs 100 100 1866  413       0     0     0>
+            , <&key_physical_attrs 100 100 2088  414       0     0     0>
+            , <&key_physical_attrs 100 100 2188  414       0     0     0>
+            , <&key_physical_attrs 100 100 2288  414       0     0     0>
+            , <&key_physical_attrs 100 100 2389  464       0     0     0>
+            , <&key_physical_attrs 100 100   20  418     200    70   468>
+            , <&key_physical_attrs 100 100    3  523     200    53   573>
+            , <&key_physical_attrs 100 100  152  541     600   202   591>
+            , <&key_physical_attrs 100 100  274  561     900   324   611>
+            , <&key_physical_attrs 100 100  546  616    1200   596   666>
+            , <&key_physical_attrs 100 100  924  616 (-1200)   974   666>
+            , <&key_physical_attrs 100 100 1196  562  (-900)  1246   612>
+            , <&key_physical_attrs 100 100 1318  541  (-600)  1368   591>
+            , <&key_physical_attrs 100 100 1436  524  (-200)  1486   574>
+            , <&key_physical_attrs 100 100 1594  517       0     0     0>
+            , <&key_physical_attrs 100 100 1766  513       0     0     0>
+            , <&key_physical_attrs 100 100 1866  513       0     0     0>
+            , <&key_physical_attrs 100 100 1966  513       0     0     0>
+            , <&key_physical_attrs 100 100 2138  514       0     0     0>
+            , <&key_physical_attrs 100 100 2288  514       0     0     0>
+            ;
+    };
+};
+

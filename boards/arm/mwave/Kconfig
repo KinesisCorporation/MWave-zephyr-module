@@ -5,4 +5,11 @@ config BOARD_ENABLE_DCDC
     bool "Enable DCDC mode"
     select SOC_DCDC_NRF52X
     default y
-    depends on BOARD_MWAVE_33 || BOARD_MWAVENUMPAD
+    depends on BOARD_MWAVE_MAX || BOARD_MWAVE_33 || BOARD_MWAVENUMPAD
+
+config BOARD_ENABLE_DCDC2
+    bool "Enable DCDC HV mode"
+    select SOC_DCDC_NRF52X_HV
+
+    default y
+    depends on BOARD_MWAVE_MAX

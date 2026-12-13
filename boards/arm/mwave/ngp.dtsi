@@ -1,0 +1,129 @@
+/dts-v1/;
+
+#include <nordic/nrf52840_qiaa.dtsi>
+#include "pinctrl.dtsi"
+
+#include <dt-bindings/led/led.h>
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    model = "ngp";
+    compatible = "polarityworks,ngp";
+
+    chosen {
+        zephyr,code-partition = &code_partition;
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zmk,backlight = &backlight;
+        zmk,battery = &vbatt;
+    };
+
+    vbatt: vbatt {
+        compatible = "zmk,battery-nrf-vddh";
+        chg-gpios = <&gpio1 4 GPIO_ACTIVE_LOW>;
+    };
+    
+    backlight: pwmleds {
+        compatible = "pwm-leds";
+        pwm_led_0 {
+            pwms = <&pwm0 0 10000 PWM_POLARITY_NORMAL>;
+        };
+    };
+};
+
+&adc {
+    status = "okay";
+};
+
+&gpiote {
+    status = "okay";
+};
+
+&gpio0 {
+    status = "okay";
+};
+
+&gpio1 {
+    status = "okay";
+};
+
+zephyr_udc0: &usbd {
+    status = "okay";
+};
+
+// Single Colour Backlighting
+&pwm0 {
+    status = "okay";
+    pinctrl-0 = <&pwm0_33_default>;
+    pinctrl-1 = <&pwm0_33_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+&spi0 {
+    status = "okay";
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&spi0_default>;
+    pinctrl-1 = <&spi0_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio0 31 GPIO_ACTIVE_LOW>;
+	shifter: 595@0 {
+		compatible = "zmk,gpio-595";
+		status = "okay";
+		gpio-controller;
+		spi-max-frequency = <4000000>;
+		reg = <0>;
+		#gpio-cells = <2>;
+		ngpios = <32>;
+	};
+};
+
+
+&flash0 {
+    /*
+     * For more information, see:
+     * http://docs.zephyrproject.org/latest/devices/dts/flash_partitions.html
+     */
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        sd_partition: partition@0 {
+            reg = <0x00000000 0x00026000>;
+        };
+        code_partition: partition@26000 {
+            reg = <0x00026000 0x000c6000>;
+        };
+
+        /*
+         * The flash starting at 0x000ec000 and ending at
+         * 0x000f3fff is reserved for use by the application.
+         */
+
+        /*
+         * Storage partition will be used by FCB/LittleFS/NVS
+         * if enabled.
+         */
+        storage_partition: partition@ec000 {
+            reg = <0x000ec000 0x00008000>;
+        };
+
+        boot_partition: partition@f4000 {
+            reg = <0x000f4000 0x0000c000>;
+        };
+    };
+};
+
+ &pinctrl {
+    pwm0_40_default: pwm0_40_default {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 29)>;
+        };
+    };
+    pwm0_40_sleep: pwm_40_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 29)>;
+            low-power-enable;
+        };
+    };
+};
