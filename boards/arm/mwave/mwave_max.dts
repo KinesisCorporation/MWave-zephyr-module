@@ -111,7 +111,7 @@
         compatible = "zmk,physical-layout";
         display-name = "ANSI";
 
-        kscan = <&kscan0>;
+        kscan = <&kscan1>;
         transform = <&ansi_transform>;
 
         keys  //                     w   h    x    y     rot    rx    ry
