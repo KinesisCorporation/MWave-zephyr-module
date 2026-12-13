@@ -79,7 +79,7 @@
         compatible = "gpio-leds";
         red_led1: led_1r {
             gpios = <&shifter 10 GPIO_ACTIVE_LOW>;
-        }
+        };
         green_led1: led_1g {
             gpios = <&shifter 11 GPIO_ACTIVE_LOW>;
         };
