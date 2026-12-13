@@ -30,6 +30,19 @@
             pwms = <&pwm0 0 10000 PWM_POLARITY_NORMAL>;
         };
     };
+
+    kscan_sp3t_toggle: kscan_sp3t_toggle {
+
+        wakeup-source;
+        compatible = "zmk,kscan-gpio-direct";
+        toggle-mode;
+
+        input-gpios
+            = <&gpio0 30 GPIO_ACTIVE_LOW>
+            , <&gpio0 29 GPIO_ACTIVE_LOW>
+            , <&gpio1 15 GPIO_ACTIVE_LOW>
+            ;
+    };
 };
 
 &adc {
