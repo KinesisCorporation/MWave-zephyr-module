@@ -15,7 +15,7 @@
     compatible = "kinesis,mwave";
 
     chosen {
-        zmk,physical-layout = &layout_0;
+        zmk,physical-layout = &physical_layout0;
         zmk,indicators = &led_strip_1;
         zmk,caps-led = &ind_leds;
     };
