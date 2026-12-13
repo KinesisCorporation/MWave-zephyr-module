@@ -24,3 +24,4 @@ include:
   - board: mwavenumpad
     cmake-args: "-DSNIPPET='zmk-usb-logging'"
   - board: mwave_max
+    snippet: zmk-usb-logging
