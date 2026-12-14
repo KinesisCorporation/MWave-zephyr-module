@@ -1,7 +1,6 @@
 /dts-v1/;
 
 #include <nordic/nrf52840_qiaa.dtsi>
-#include "mwave-pinctrl.dtsi"
 #include "mwave-max-pinctrl.dtsi"
 
 #include <dt-bindings/led/led.h>
